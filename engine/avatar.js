@@ -22,7 +22,7 @@
       tee: '#f3f1ec', teeSh: '#d8d4cb', led: '#8fb2ff', face: '#0a090e', hat: '#18181c', hatHi: '#303038', band: '#2a2a30', rim: '#4a4a55', chain: '#c9ccd3' } : {},
     TZ ? { skin: '#c48a60', skinSh: '#a9714a', skinLo: '#9a643f', ear: '#b97f56', line: '#6a3e25', hair: '#231812', hairHi: '#5b4232', fade: '#2a1e18', brow: '#1a1310',
       beard: '#36271f', beardHi: '#3a2a20', shirt: '#18181b', shirtSh: '#0b0b0d', shirtHi: '#2a2a30', cuff: '#18181b', tee: '#18181b', teeSh: '#2a2a30',
-      logo: '#f4f4f0', lime: '#b8f02a', mark: '#6fa80f', mouth: '#5a1f1c', lip: '#8e5038' } : {},
+      logo: '#ffffff', lime: '#d4ff3a', mark: '#6fa80f', mouth: '#5a1f1c', lip: '#8e5038' } : {},
     A.colors || {});
   const W = 1080, H = 900;
   const pres = document.getElementById('pres'), pin = document.getElementById('presin');
@@ -82,9 +82,9 @@
   if (TZ) el('path', { d: 'M640 570 C676 626 688 760 688 900 L650 900 C656 780 654 650 640 570 Z', fill: C.shirtSh }, body);
   el('path', { d: 'M512 466 C526 494 554 494 568 466 L568 500 C554 514 526 514 512 500 Z', fill: C.beard, opacity: .35 }, body);
   el('path', { d: 'M496 530 C514 562 566 562 584 530 L574 524 C560 550 520 550 506 524 Z', fill: C.shirtHi }, body);
-  const lg = g(body, { transform: 'translate(508 668) scale(.58)' });   // left chest
-  el('path', { d: 'M-74 -26 L-36 -26 L-26 -46 L-14 -6 L-4 -26 L58 -26 M12 -26 L12 52', fill: 'none', stroke: C.logo, 'stroke-width': 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, lg);
-  el('circle', { cx: 74, cy: -26, r: 11, fill: C.lime }, lg);
+  const lg = g(body, { transform: 'translate(502 612) scale(.52)' });   // the Pulse T mark, right side of the chest (same path as the channel logo)
+  el('path', { d: 'M22 64 H80 L100 162 L120 64 H164', fill: 'none', stroke: C.logo, 'stroke-width': 18, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, lg);
+  el('circle', { cx: 186, cy: 64, r: 11, fill: C.lime }, lg);
   } else if (!BOT) {
   el('path', { d: 'M452 548 C470 530 488 524 500 528 C494 560 484 590 470 610 C456 596 450 572 452 548 Z', fill: C.shirtHi }, body);  // hood lapels
   el('path', { d: 'M628 548 C610 530 592 524 580 528 C586 560 596 590 610 610 C624 596 630 572 628 548 Z', fill: C.shirtHi }, body);
