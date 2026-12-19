@@ -151,8 +151,8 @@ MEDIA_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".mp4", ".webm", 
 
 
 # code-drawn presenters (engine/avatar.js): name -> look. Add your own here after drawing it in avatar.js.
-LOOKS = {"kai": "male", "maya": "female", "echo": "robot"}
-LOOK_VOICE = {"male": "am_michael", "female": "af_heart", "robot": "am_echo"}   # each presenter's stock voice
+LOOKS = {"kai": "male", "maya": "female", "echo": "robot", "traze": "traze"}
+LOOK_VOICE = {"male": "am_michael", "female": "af_heart", "robot": "am_echo", "traze": "am_michael"}   # each presenter's stock voice
 
 
 def size(sc):
