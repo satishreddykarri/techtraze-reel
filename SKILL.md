@@ -214,9 +214,20 @@ What to know when writing for them:
   reel) moves one down below the caption.
 - Look at the frames sheet before rendering: these scenes were drawn for particular reels, so check every label.
 
-## Presenter (Kai, Maya or Echo)
+## Presenter (TechTraze, Kai, Maya or Echo)
 
-Kai is the default. **When someone asks for a female presenter**, set `"character": "maya"`: the same rig and
+**TechTraze ("character": "traze") is the default in this repo**: the channel's own presenter, a painted character
+built from ten gesture pictures (`characters/traze/poses`, see `docs/traze-poses.jpg`): rest, wave, explain,
+point_up, point_side, thumbs_up, shrug, think, arms_crossed, stop. Each beat's `"pose"` picks one (the other pose
+names below map onto the nearest picture: talk -> explain, hi -> wave, excited -> thumbs_up, wait/no -> stop,
+shocked/gasp -> shrug, facepalm -> think, calm/smile -> rest). He switches gesture with a short dissolve and a small
+pop, talks in every pose (five mouth shapes, closed, smile, ee, ah, oo, picked from each word's syllables), breathes
+and sways. He stands centred and does not move left / right. Use the wave for the hook line, explain for most lines,
+point_side when a scene shows something, think for a question, thumbs_up or stop for the call to action. Default
+voice: `am_michael`. To add a pose: a new picture of him on the same plain grey background and framing, cut out to
+a transparent 1024x1536 WebP in `characters/traze/poses/`, and its name in `POSES` in `engine/puppet.js`.
+
+Kai is the engine's drawn presenter (`"character": "kai"`). **When someone asks for a female presenter**, set `"character": "maya"`: the same rig and
 poses with long hair, lashes, lips, earrings and her own palette, and the default voice switches to a female one
 (`af_heart`; other female voices: `af_bella`, `af_nicole`, `af_sarah`, `bf_emma`, `bf_isabella`). **For a robot
 presenter**, `"character": "echo"`: a fedora, a black visor face with blue LED eyes and an LED mouth that shows

@@ -182,6 +182,12 @@ whole new look, copy the `#stage.t-studio` block at the end of `engine/style.css
 
 ## Presenter
 
+**TechTraze fork:** this repo's default presenter is the channel's own character (`"character": "traze"`), made of ten
+painted gesture poses with the Pulse T logo on the shirt, five mouth shapes for lip-sync, breathing and sway
+(`engine/puppet.js`, pictures in `characters/traze/`, overview in `docs/traze-poses.jpg`). Pick his gesture per beat
+with `"pose"`: rest, wave, explain, point_up, point_side, thumbs_up, shrug, think, arms_crossed, stop. Kai, Maya and
+Echo below still work with `"character"`.
+
 - Kai (default), Maya (`"character": "maya"`, the same poses and moods, long hair, her own palette) or Echo
   (`"character": "echo"`, the robot): `"pose"` per beat, `"kai": "left" | "center" | "right"` per beat (otherwise he moves on his
   own; `"presenter_move": false` keeps him centred), `"avatar_colors": {"shirt": "#2d4f8a", "hair": "#5a3a22", ...}` to recolour,

@@ -7,11 +7,10 @@
 // All motion is state on plain objects tweened by the timeline + one redraw in the timeline's onUpdate,
 // so any frame can be rendered in any order.
 (function () {
-  const R = window.REEL, A = R.avatar; if (!A) return;
+  const R = window.REEL, A = R.avatar; if (!A || A.look === 'photo') return;   // image presenters are drawn by puppet.js
   const tl = window.__timelines.reel, NS = 'http://www.w3.org/2000/svg';
   const FEM = A.look === 'female';   // "character": "maya": the same rig with long hair, lashes, lips and her own palette
   const BOT = A.look === 'robot';    // "character": "echo": the robot
-  const TZ = A.look === 'traze';     // "character": "traze": TechTraze presenter: wavy hair, beard, black tee with the Pulse T logo
   const C = Object.assign({ skin: '#cf9a74', skinSh: '#b57f5b', skinLo: '#a8724f', ear: '#c48d68', line: '#7a4a31',
     hair: '#1f1714', hairHi: '#3b2c25', fade: '#5a4135', brow: '#241a16',
     shirt: '#4d6b5d', shirtSh: '#3c5549', shirtHi: '#5c7c6d', cuff: '#6f8f80', tee: '#f7f4ee', teeSh: '#e2ddd3', cord: '#efe9dc',
@@ -20,9 +19,6 @@
       shirt: '#b8573f', shirtSh: '#964431', shirtHi: '#c96c55', cuff: '#d4826c', mouth: '#7a2633', lip: '#c4566a', iris: '#3a2416', earring: '#e8b54a' } : {},
     BOT ? { skin: '#0e0d13', skinSh: '#1c1c22', skinLo: '#2a2a32', line: '#55555f', shirt: '#232327', shirtSh: '#17171a', shirtHi: '#3b3b42', cuff: '#2e2e34',
       tee: '#f3f1ec', teeSh: '#d8d4cb', led: '#8fb2ff', face: '#0a090e', hat: '#18181c', hatHi: '#303038', band: '#2a2a30', rim: '#4a4a55', chain: '#c9ccd3' } : {},
-    TZ ? { skin: '#c48a60', skinSh: '#a9714a', skinLo: '#9a643f', ear: '#b97f56', line: '#6a3e25', hair: '#231812', hairHi: '#5b4232', fade: '#2a1e18', brow: '#1a1310',
-      beard: '#36271f', beardHi: '#3a2a20', shirt: '#18181b', shirtSh: '#0b0b0d', shirtHi: '#2a2a30', cuff: '#18181b', tee: '#18181b', teeSh: '#2a2a30',
-      logo: '#ffffff', lime: '#d4ff3a', mark: '#6fa80f', mouth: '#5a1f1c', lip: '#8e5038' } : {},
     A.colors || {});
   const W = 1080, H = 900;
   const pres = document.getElementById('pres'), pin = document.getElementById('presin');
@@ -34,12 +30,9 @@
   const g = (parent, attrs) => el('g', attrs || {}, parent);
   const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
 
-  const HEAD = TZ ? 'M438 288 C438 206 476 182 540 182 C604 182 642 206 642 288 L642 386 C642 452 606 494 540 496 C474 494 438 452 438 386 Z'   // longer oval face
-    : 'M432 300 C432 214 472 186 540 186 C608 186 648 214 648 300 L648 372 C648 440 600 478 540 478 C480 478 432 440 432 372 Z';
-  const BODY = TZ ? 'M386 900 C384 790 392 682 408 622 C424 576 462 552 504 538 L576 538 C618 552 656 576 672 622 C688 682 696 790 694 900 Z'   // lean, straight build
-    : 'M296 900 C296 770 314 650 350 590 C378 554 440 534 492 522 L588 522 C640 534 702 554 730 590 C766 650 784 770 784 900 Z';
-  const HAIR = TZ ? 'M442 262 C436 236 438 212 448 196 C440 178 452 156 474 152 C480 132 502 120 522 128 C534 108 560 104 574 116 C590 98 616 100 630 116 C652 110 674 126 676 148 C692 162 690 188 672 200 C674 226 662 246 644 262 C636 246 624 238 608 240 C584 232 560 240 542 234 C520 242 496 238 478 246 C464 244 450 250 442 262 Z'
-    : 'M430 312 C418 250 424 190 462 160 C466 128 504 108 536 122 C560 98 606 104 622 134 C660 144 676 196 660 250 C656 276 652 296 650 312 L640 268 C634 240 618 226 598 232 C578 240 560 222 540 226 C518 232 500 222 480 232 C458 240 446 252 442 272 Z';
+  const HEAD = 'M432 300 C432 214 472 186 540 186 C608 186 648 214 648 300 L648 372 C648 440 600 478 540 478 C480 478 432 440 432 372 Z';
+  const BODY = 'M296 900 C296 770 314 650 350 590 C378 554 440 534 492 522 L588 522 C640 534 702 554 730 590 C766 650 784 770 784 900 Z';
+  const HAIR = 'M430 312 C418 250 424 190 462 160 C466 128 504 108 536 122 C560 98 606 104 622 134 C660 144 676 196 660 250 C656 276 652 296 650 312 L640 268 C634 240 618 226 598 232 C578 240 560 222 540 226 C518 232 500 222 480 232 C458 240 446 252 442 272 Z';
 
   const defs = el('defs', {});
   defs.innerHTML = `
@@ -66,26 +59,16 @@
   // ---------- body: open zip hoodie over a white tee
   const body = g(fig, {});
   if (BOT) el('path', { d: 'M452 556 C458 520 484 504 500 510 L580 510 C596 504 622 520 628 556 C600 534 480 534 452 556 Z', fill: C.shirtSh }, body);   // collar behind the neck
-  else if (!TZ) el('path', { d: 'M446 560 C428 486 462 450 502 446 L578 446 C618 450 652 486 634 560 C600 528 480 528 446 560 Z', fill: C.shirtSh }, body);   // hood behind the neck
+  else el('path', { d: 'M446 560 C428 486 462 450 502 446 L578 446 C618 450 652 486 634 560 C600 528 480 528 446 560 Z', fill: C.shirtSh }, body);   // hood behind the neck
   el('path', Object.assign({ d: BODY, fill: C.shirt }, BOT ? { stroke: C.rim, 'stroke-width': 6 } : {}), body);
   const bsh = g(body, { 'clip-path': 'url(#avbodyclip)' });
   el('path', { d: 'M700 540 C760 600 800 760 800 900 L720 900 C730 780 726 640 700 540 Z', fill: C.shirtSh }, bsh);                 // shaded side
   el('path', { d: 'M350 600 C330 680 322 780 322 900 L300 900 L300 600 Z', fill: C.shirtHi, opacity: .6 }, bsh);
-  if (!TZ) {
   el('path', { d: 'M492 522 L588 522 C600 640 606 780 606 900 L474 900 C474 780 480 640 492 522 Z', fill: C.tee }, body);
   el('path', { d: 'M588 522 C600 640 606 780 606 900 L586 900 C586 780 582 640 572 540 Z', fill: C.teeSh }, body);
   el('path', { d: 'M492 522 C480 640 474 780 474 900', fill: 'none', stroke: C.shirtSh, 'stroke-width': 9 }, body);                 // zip edges
   el('path', { d: 'M588 522 C600 640 606 780 606 900', fill: 'none', stroke: C.shirtSh, 'stroke-width': 9 }, body);
-  }
-  if (TZ) {   // black crew-neck tee: neck, ribbed collar, the Pulse T logo on the chest
-  el('path', { d: 'M512 440 L512 530 C524 550 556 550 568 530 L568 440 Z', fill: C.skinSh }, body);
-  if (TZ) el('path', { d: 'M640 570 C676 626 688 760 688 900 L650 900 C656 780 654 650 640 570 Z', fill: C.shirtSh }, body);
-  el('path', { d: 'M512 466 C526 494 554 494 568 466 L568 500 C554 514 526 514 512 500 Z', fill: C.beard, opacity: .35 }, body);
-  el('path', { d: 'M496 530 C514 562 566 562 584 530 L574 524 C560 550 520 550 506 524 Z', fill: C.shirtHi }, body);
-  const lg = g(body, { transform: 'translate(502 612) scale(.52)' });   // the Pulse T mark, right side of the chest (same path as the channel logo)
-  el('path', { d: 'M22 64 H80 L100 162 L120 64 H164', fill: 'none', stroke: C.logo, 'stroke-width': 18, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, lg);
-  el('circle', { cx: 186, cy: 64, r: 11, fill: C.lime }, lg);
-  } else if (!BOT) {
+  if (!BOT) {
   el('path', { d: 'M452 548 C470 530 488 524 500 528 C494 560 484 590 470 610 C456 596 450 572 452 548 Z', fill: C.shirtHi }, body);  // hood lapels
   el('path', { d: 'M628 548 C610 530 592 524 580 528 C586 560 596 590 610 610 C624 596 630 572 628 548 Z', fill: C.shirtHi }, body);
   el('path', { d: 'M478 600 C476 650 478 690 482 730 M602 600 C604 646 602 680 598 712', fill: 'none', stroke: C.cord, 'stroke-width': 7, 'stroke-linecap': 'round' }, body);  // drawstrings
@@ -98,7 +81,7 @@
   el('path', { d: 'M502 440 L502 522 C518 540 562 540 578 522 L578 440 Z', fill: C.skinSh }, body);
   el('path', { d: 'M502 470 L578 470 M502 496 L578 496', fill: 'none', stroke: C.skinLo, 'stroke-width': 6 }, body);
   }
-  if (!TZ) el('path', { d: 'M494 522 C514 548 566 548 586 522', fill: 'none', stroke: C.teeSh, 'stroke-width': 7, 'stroke-linecap': 'round' }, body);
+  el('path', { d: 'M494 522 C514 548 566 548 586 522', fill: 'none', stroke: C.teeSh, 'stroke-width': 7, 'stroke-linecap': 'round' }, body);
   if (BOT) { el('path', { d: 'M504 530 C508 600 522 640 540 648 C558 640 572 600 576 530', fill: 'none', stroke: C.chain, 'stroke-width': 4.5, 'stroke-dasharray': '7 4', 'stroke-linecap': 'round' }, body);
     el('circle', { cx: 540, cy: 666, r: 17, fill: '#dde0e6', stroke: '#9aa0aa', 'stroke-width': 3 }, body); el('circle', { cx: 540, cy: 666, r: 6, fill: C.led }, body); }
 
@@ -108,27 +91,21 @@
     el('path', { d: 'M446 360 C436 440 440 520 456 590 M634 360 C644 440 640 520 624 590', fill: 'none', stroke: C.hairHi, 'stroke-width': 7, 'stroke-linecap': 'round' }, body); }
   // ---------- head
   const head = g(fig, {}), kh = BOT ? g(head, { style: 'display:none' }) : head;   // kh: Kai's / Maya's face (hidden for Echo)
-  const earL = el('ellipse', { cx: TZ ? 438 : 430, cy: 338, rx: 17, ry: TZ ? 31 : 27, fill: C.ear }, kh), earR = el('ellipse', { cx: TZ ? 642 : 650, cy: 338, rx: 17, ry: TZ ? 31 : 27, fill: C.ear }, kh);
+  const earL = el('ellipse', { cx: 430, cy: 338, rx: 17, ry: 27, fill: C.ear }, kh), earR = el('ellipse', { cx: 650, cy: 338, rx: 17, ry: 27, fill: C.ear }, kh);
   el('path', { d: HEAD, fill: C.skin }, kh);
   const hsh = g(kh, { 'clip-path': 'url(#avheadclip)' });
   el('path', { d: 'M660 180 L660 490 L560 490 C624 452 634 400 630 330 C628 270 624 220 600 180 Z', fill: C.skinSh, opacity: .55 }, hsh);   // shaded side of the face
-  if (TZ) {   // short faded sides, sideburns running into a short beard: lighter on the cheeks, fuller on the chin
-    el('rect', { x: 436, y: 236, width: 16, height: 96, fill: C.fade, opacity: .8 }, hsh); el('rect', { x: 628, y: 236, width: 16, height: 96, fill: C.fade, opacity: .9 }, hsh);   // the area round the mouth stays clear so lip-sync reads
-    el('path', { d: 'M420 320 L450 320 C450 372 456 400 472 414 C484 420 492 424 496 432 C500 456 518 470 540 470 C562 470 580 456 584 432 C588 424 596 420 608 414 C624 400 630 372 630 320 L660 320 L660 520 L420 520 Z', fill: C.beard, opacity: .82 }, hsh);
-    el('path', { d: 'M500 486 C516 500 528 504 540 504 C552 504 564 500 580 486', fill: 'none', stroke: C.beardHi, 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .7 }, hsh);
-  } else if (!FEM) { el('rect', { x: 428, y: 250, width: 20, height: 76, fill: C.fade, opacity: .75 }, hsh); el('rect', { x: 632, y: 250, width: 20, height: 76, fill: C.fade, opacity: .85 }, hsh); }  // fade at the temples
+  if (!FEM) { el('rect', { x: 428, y: 250, width: 20, height: 76, fill: C.fade, opacity: .75 }, hsh); el('rect', { x: 632, y: 250, width: 20, height: 76, fill: C.fade, opacity: .85 }, hsh); }  // fade at the temples
   const feat = g(kh, {});
-  if (!TZ) {el('ellipse', { cx: 470, cy: 388, rx: 20, ry: 11, fill: 'rgba(230,110,90,.20)' }, feat); el('ellipse', { cx: 606, cy: 388, rx: 20, ry: 11, fill: 'rgba(230,110,90,.20)' }, feat); }
+  el('ellipse', { cx: 470, cy: 388, rx: 20, ry: 11, fill: 'rgba(230,110,90,.20)' }, feat); el('ellipse', { cx: 606, cy: 388, rx: 20, ry: 11, fill: 'rgba(230,110,90,.20)' }, feat);
   el('path', { d: 'M544 340 C544 362 554 376 556 384 C552 394 534 394 526 388 C536 388 544 384 544 378 Z', fill: C.skinSh }, feat);   // nose
   const eyes = [[494, 330], [586, 330]].map(([x, y], k) => { const e = g(feat, {});
     const white = el('ellipse', { cx: x, cy: y, fill: C.eye }, e), inner = g(e, { 'clip-path': `url(#aveye${k})` });
-    const pupil = el('circle', { r: TZ ? 8 : 10.5, fill: C.iris }, inner), glint = el('circle', { r: 3.2, fill: '#fff' }, inner);
+    const pupil = el('circle', { r: 10.5, fill: C.iris }, inner), glint = el('circle', { r: 3.2, fill: '#fff' }, inner);
     const lid = el('rect', { fill: C.skinSh }, inner);
     const line = el('path', { d: '', fill: 'none', stroke: C.brow, 'stroke-width': 5.5, 'stroke-linecap': 'round' }, e);
     return { x, y, e, white, pupil, glint, lid, line, clip: document.getElementById('aveyec' + k) }; });
   const brows = [0, 1].map(() => el('path', { d: '', fill: 'none', stroke: C.brow, 'stroke-width': FEM ? 9 : 13, 'stroke-linecap': 'round' }, feat));
-  if (TZ) el('path', { d: 'M488 446 C490 488 514 508 540 510 C566 508 590 488 592 446 C582 470 562 478 540 478 C518 478 498 470 488 446 Z', fill: C.beard }, kh);
-  if (TZ) el('path', { d: 'M500 418 C514 402 532 404 540 410 C548 404 566 402 580 418 C566 414 552 416 540 418 C528 416 514 414 500 418 Z', fill: C.beard }, feat);   // moustache
   const mouth = g(feat, {});
   const mOpen = el('path', { d: '', fill: C.mouth }, mouth);
   const mIn = g(mouth, { 'clip-path': 'url(#avmouthclip)' });
@@ -145,10 +122,7 @@
   }
   if (!FEM) el('path', { d: HAIR, fill: C.hair }, kh);
   const hh = g(kh, { 'clip-path': 'url(#avhairclip)' });
-  if (TZ) {
-    el('path', { d: 'M466 176 C478 162 494 160 504 150 M532 134 C548 124 566 126 578 120 M604 124 C622 122 640 132 648 148 M470 214 C488 198 508 202 522 190 M544 176 C562 164 586 168 600 158 M622 176 C640 178 656 192 660 210 M496 232 C512 222 530 226 544 218 M570 222 C588 214 606 218 620 214',
-      fill: 'none', stroke: C.hairHi, 'stroke-width': 8, 'stroke-linecap': 'round' }, hh); }
-  else if (!FEM) el('path', { d: 'M470 176 C482 150 512 140 532 150 M548 140 C572 124 604 134 612 156 M630 170 C648 190 652 220 646 246 M452 214 C462 196 482 190 498 196 M520 190 C540 178 566 180 580 194 M600 200 C614 198 626 208 630 222',
+  if (!FEM) el('path', { d: 'M470 176 C482 150 512 140 532 150 M548 140 C572 124 604 134 612 156 M630 170 C648 190 652 220 646 246 M452 214 C462 196 482 190 498 196 M520 190 C540 178 566 180 580 194 M600 200 C614 198 626 208 630 222',
     fill: 'none', stroke: C.hairHi, 'stroke-width': 9, 'stroke-linecap': 'round' }, hh);
   // ---------- Echo's head: ear discs, black visor face, LED eyes / brows / mouth, fedora
   let bot = null;
@@ -194,12 +168,10 @@
 
   // ---------- arms: shoulder → elbow → wrist, cuff, hand
   const arms = g(fig, {});
-  const SW = TZ ? 52 : 76, HS = TZ ? 1.08 : 1.25;
+  const SW = 76, HS = 1.25;
   const mkArm = () => { const a = g(arms, {});
-    const lo = el('path', { d: '', fill: 'none', stroke: BOT ? C.rim : TZ ? C.skinSh : C.shirtSh, 'stroke-width': TZ ? SW - 10 : SW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a);
-    const hi = el('path', { d: '', fill: 'none', stroke: TZ ? C.skin : C.shirt, 'stroke-width': TZ ? SW - 18 : SW - 12, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a);
-    const slv = TZ ? [el('path', { d: '', fill: 'none', stroke: C.shirtSh, 'stroke-width': SW + 4, 'stroke-linecap': 'round' }, a),
-      el('path', { d: '', fill: 'none', stroke: C.shirt, 'stroke-width': SW - 6, 'stroke-linecap': 'round' }, a)] : null;
+    const lo = el('path', { d: '', fill: 'none', stroke: BOT ? C.rim : C.shirtSh, 'stroke-width': SW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a);
+    const hi = el('path', { d: '', fill: 'none', stroke: C.shirt, 'stroke-width': SW - 12, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a);
     const hand = g(a, {});
     const fingers = [0, 1, 2, 3].map(() => el('rect', { fill: C.skin, stroke: C.line, 'stroke-width': 2.6 }, hand));
     const thumb = el('rect', { fill: C.skin, stroke: C.line, 'stroke-width': 2.6 }, hand);
@@ -209,10 +181,9 @@
     el('path', { d: 'M-14 6 C-6 14 8 14 16 4', fill: 'none', stroke: C.line, 'stroke-width': 2.2, 'stroke-linecap': 'round', opacity: .55 }, hand);
     const cuff = el('path', { d: '', fill: 'none', stroke: C.cuff, 'stroke-width': SW - 2, 'stroke-linecap': 'butt' }, a);
     const cuffL = el('path', { d: '', fill: 'none', stroke: C.shirtSh, 'stroke-width': 3, opacity: .7 }, a);
-    if (TZ) { cuff.style.display = 'none'; cuffL.style.display = 'none'; }
-    return { lo, hi, slv, cuff, cuffL, hand, fingers, thumb, thumbFill }; };
+    return { lo, hi, cuff, cuffL, hand, fingers, thumb, thumbFill }; };
   const ARM = [mkArm(), mkArm()];   // 0 = screen left, 1 = screen right
-  const SHO = TZ ? [[426, 616], [654, 616]] : [[364, 598], [716, 598]], L1 = 165, L2 = 155;
+  const SHO = [[364, 598], [716, 598]], L1 = 165, L2 = 155;
 
   // ---------- pose library. Per arm: palm centre x/y, r (0 = fingers up), f = [thumb, index, middle, ring, pinky]
   // extension, sp = finger spread, ta = thumb angle, flip, el: -1 = elbow the other way.
@@ -284,7 +255,6 @@
     const out = s.el > .5, sc = e => out ? side * e[0] : side * e[0] * .3 + e[1]; const e = sc(e1) > sc(e2) ? e1 : e2;
     const d1 = `M${sx} ${sy} L${e[0]} ${e[1]} L${wx} ${wy}`;
     a.lo.setAttribute('d', d1); a.hi.setAttribute('d', `M${sx - 3} ${sy - 4} L${e[0] - 3} ${e[1] - 4} L${wx - 3} ${wy - 4}`); shArm[k].setAttribute('d', d1);
-    if (a.slv) { const ex = sx + (e[0] - sx) * .56, ey = sy + (e[1] - sy) * .56; set(a.slv[0], { d: `M${sx} ${sy} L${ex} ${ey}` }); set(a.slv[1], { d: `M${sx - 2} ${sy - 3} L${ex - 2} ${ey - 3}` }); }
     let fx = wx - e[0], fy = wy - e[1]; const fl = Math.hypot(fx, fy) || 1; fx /= fl; fy /= fl;
     a.cuff.setAttribute('d', `M${wx - fx * 12} ${wy - fy * 12} L${wx + fx * 14} ${wy + fy * 14}`);
     a.cuffL.setAttribute('d', `M${wx - fx * 12 - fy * 37} ${wy - fy * 12 + fx * 37} L${wx - fx * 12 + fy * 37} ${wy - fy * 12 - fx * 37}`);
@@ -298,7 +268,7 @@
     set(a.thumb, { x: -10, y: -TL, width: 20, height: TL + 12, rx: 10, transform: tt });
     set(a.thumbFill, { x: -7.5, y: -6, width: 15, height: 18, rx: 6, transform: tt }); }
   function drawFace() { const f = S.f;
-    const ht = `rotate(${f.tilt + f.nod * 1.6} 540 500) translate(0 ${f.nod * 5 - f.shrug * 4}) translate(540 500) scale(${TZ ? 1.18 : 1.3}) translate(-540 -500)`;
+    const ht = `rotate(${f.tilt + f.nod * 1.6} 540 500) translate(0 ${f.nod * 5 - f.shrug * 4}) translate(540 500) scale(1.3) translate(-540 -500)`;
     head.setAttribute('transform', ht); shHead.setAttribute('transform', ht);
     feat.setAttribute('transform', `translate(${f.turn * 9} 0)`);
     set(earL, { rx: 17 + f.turn * 4 }); set(earR, { rx: 17 - f.turn * 4 });
@@ -306,7 +276,7 @@
     [0, 1].forEach(k => { const by = 288 - (f.brow + (k ? f.brow2 : 0)) * 14, a = f.browA * 9, s = k ? 1 : -1, cx = k ? 586 : 494;
       brows[k].setAttribute('d', `M${cx + s * 30} ${by + 5 - a} Q${cx + s * 6} ${by - 9} ${cx - s * 26} ${by + a + 1}`); });
     // eyes
-    eyes.forEach((E, k) => { const closed = f.happy > .5 || (k === 1 && f.wink > .5), rx = (TZ ? 15 : 17.5) * f.eyes, ry = (TZ ? 10.5 : 15.5) * f.eyes, { x, y } = E;
+    eyes.forEach((E, k) => { const closed = f.happy > .5 || (k === 1 && f.wink > .5), rx = 17.5 * f.eyes, ry = 15.5 * f.eyes, { x, y } = E;
       const lid = Math.max(f.lid, f.blink, f.eyes > 1.1 ? 0 : .14);
       set(E.white, { rx, ry, opacity: closed ? 0 : 1 }); set(E.clip, { cx: x, cy: y, rx, ry });
       set(E.pupil, { cx: x + f.lookX, cy: y + f.lookY + 1, opacity: closed ? 0 : 1 }); set(E.glint, { cx: x + f.lookX - 3.5, cy: y + f.lookY - 3, opacity: closed ? 0 : 1 });

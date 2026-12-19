@@ -1,0 +1,14 @@
+{
+ "name": "traze-intro",
+ "character": "traze",
+ "beats": [
+  {"pose": "wave", "lines": ["Hey, welcome to _TechTraze_."],
+   "shots": [{"type": "card", "icon": "fluent-emoji-flat:waving-hand", "label": "new here?", "title": "TechTraze"}]},
+  {"pose": "explain", "lines": ["Every day, we trace how one piece of tech _really_ works."],
+   "shots": [{"type": "card", "icon": "fluent-emoji-flat:magnifying-glass-tilted-right", "label": "every day", "title": "One idea, traced"}]},
+  {"pose": "point_side", "lines": ["Backend, system design, and the apps you use every day."],
+   "shots": [{"type": "card", "icon": "fluent-emoji-flat:gear", "label": "topics", "title": "How it works"}]},
+  {"pose": "thumbs_up", "lines": ["Follow, and let's trace it together."],
+   "shots": [{"type": "card", "icon": "fluent-emoji-flat:bell", "label": "@techtraze", "title": "Follow"}]}
+ ]
+}

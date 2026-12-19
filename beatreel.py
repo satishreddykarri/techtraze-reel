@@ -55,7 +55,7 @@ def load(path):
     # the voice module reads "scenes" with "lines": a beat is a scene
     sc["scenes"] = [{"lines": b["lines"], **({"pause_before": b["pause_before"]} if "pause_before" in b else {})} for b in sc["beats"]]
     # a voice that matches the presenter: Kai and Maya speak with a male / female stock voice, Echo with Kokoro's "am_echo"
-    sc.setdefault("voice", {}).setdefault("name", LOOK_VOICE.get(LOOKS.get(sc.get("character", "kai")), "am_michael"))
+    sc.setdefault("voice", {}).setdefault("name", LOOK_VOICE.get(LOOKS.get(sc.get("character", DEFAULT_CHARACTER)), "am_michael"))
     return sc
 
 
@@ -150,9 +150,11 @@ ICON_RE = re.compile(r"^(simple-icons|lucide|logos|devicon|tabler|fluent-emoji-f
 MEDIA_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".mp4", ".webm", ".mov")
 
 
-# code-drawn presenters (engine/avatar.js): name -> look. Add your own here after drawing it in avatar.js.
-LOOKS = {"kai": "male", "maya": "female", "echo": "robot", "traze": "traze"}
-LOOK_VOICE = {"male": "am_michael", "female": "af_heart", "robot": "am_echo", "traze": "am_michael"}   # each presenter's stock voice
+# built-in presenters: name -> look. Code-drawn ones live in engine/avatar.js; "photo" looks are picture poses
+# (characters/<name>/poses + mouths) animated by engine/puppet.js.
+LOOKS = {"kai": "male", "maya": "female", "echo": "robot", "traze": "photo"}
+LOOK_VOICE = {"male": "am_michael", "female": "af_heart", "robot": "am_echo", "photo": "am_michael"}   # each presenter's stock voice
+DEFAULT_CHARACTER = "traze"   # TechTraze: the channel's own presenter unless a script names another
 
 
 def size(sc):
@@ -290,13 +292,14 @@ def build(sc, tm, work):
             if o["until"] - o["at"] > hold + .05: print(f'  ! held {o["until"] - o["at"]:.1f}s: {o["type"]} at {o["at"]:.2f}')
     if sc.get("character") == "none":
         reel["presenter"] = {"headX": .5, "headY": .31}; reel["nopres"] = True
-    elif sc.get("character", "kai") in LOOKS:
+    elif sc.get("character", DEFAULT_CHARACTER) in LOOKS:
         ws = [w for l in tm["lines"] for w in l["words"]]
-        words = [{"t": w["t"], "d": r3((ws[k + 1]["t"] if k + 1 < len(ws) else w["t"] + .3) - w["t"]), "n": len(re.sub(r"[^A-Za-z0-9]", "", w["w"]))} for k, w in enumerate(ws)]
+        words = [{"t": w["t"], "d": r3((ws[k + 1]["t"] if k + 1 < len(ws) else w["t"] + .3) - w["t"]), "n": len(re.sub(r"[^A-Za-z0-9]", "", w["w"])), "w": w["w"]} for k, w in enumerate(ws)]
         P = sc.get("presenter", {}); wide = W > H
         reel["avatar"] = {"poses": [{"t0": t0, "pose": b.get("pose", "talk")} for b, (t0, _) in zip(sc["beats"], bounds)], "words": words,
                           "top": P.get("y", 470 if wide else round(1960 - 900 * P.get("scale", 1))), "scale": P.get("scale", .8 if wide else 1), "cx": P.get("x", 1530 if wide else 540),
-                          "look": LOOKS.get(sc.get("character", "kai"), "male"), "colors": sc.get("avatar_colors", {})}
+                          "look": LOOKS.get(sc.get("character", DEFAULT_CHARACTER), "male"), "colors": sc.get("avatar_colors", {}),
+                          "assets": sc.get("character", DEFAULT_CHARACTER) + "/"}
         reel["presenter"] = {"headX": .5, "headY": .31}
     else:
         cdir = char_dir(sc)
@@ -328,7 +331,7 @@ def presenter(sc, bounds, dur):
     """the avatar at the bottom. Default "kai": the engine's own code-drawn presenter (engine/avatar.js), posed per
     beat. "character": "path/to/folder" uses your own video character (one transparent gesture clip per pose, looped);
     "character": "none" leaves the presenter out."""
-    if sc.get("character", "kai") in LOOKS or sc.get("character") == "none":
+    if sc.get("character", DEFAULT_CHARACTER) in LOOKS or sc.get("character") == "none":
         return None, '<div id="pres"><div id="presin"></div></div>'
     cdir = char_dir(sc)
     c = json.load(open(os.path.join(cdir, "character.json"))); clips, alias = c["clips"], c.get("aliases", {})
@@ -350,7 +353,9 @@ def presenter(sc, bounds, dur):
 def page(sc, tm, work):
     pg = os.path.join(work, "page"); shutil.rmtree(pg, ignore_errors=True); os.makedirs(os.path.join(pg, "assets"))
     shutil.copytree(os.path.join(HERE, "engine", "fonts"), os.path.join(pg, "fonts"))
-    for f in ("beats.js", "avatar.js", "style.css", "worldmap.js", "market.js"): shutil.copy(os.path.join(HERE, "engine", f), pg)
+    for f in ("beats.js", "avatar.js", "puppet.js", "style.css", "worldmap.js", "market.js"): shutil.copy(os.path.join(HERE, "engine", f), pg)
+    ch = sc.get("character", DEFAULT_CHARACTER)
+    if LOOKS.get(ch) == "photo": shutil.copytree(os.path.join(HERE, "characters", ch), os.path.join(pg, ch))   # the picture presenter's poses + mouths
     shutil.copy(os.path.join(HERE, "engine", "kit-bg.png"), pg)
     bj = open(os.path.join(pg, "beats.js")).read(); hook = "  function place(o, parent, owner) {"   # style packs share beats.js scope
     open(os.path.join(pg, "beats.js"), "w").write(bj.replace(hook, open(os.path.join(HERE, "engine", "kit.js")).read() + "\n" + hook, 1))
@@ -375,7 +380,7 @@ def page(sc, tm, work):
   <div id="meta"></div><div id="cap"></div><div id="heroes"></div>{pres}<div id="wipe"></div></div>
  <div id="vids" style="display:none">{vids}</div>
 </div>
-<script>window.REEL = {json.dumps(reel)};</script><script src="worldmap.js"></script><script src="market.js"></script><script src="beats.js"></script><script src="avatar.js"></script></body></html>'''
+<script>window.REEL = {json.dumps(reel)};</script><script src="worldmap.js"></script><script src="market.js"></script><script src="beats.js"></script><script src="avatar.js"></script><script src="puppet.js"></script></body></html>'''
     open(os.path.join(pg, "index.html"), "w").write(html)
     return bounds, cues
 
