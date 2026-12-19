@@ -82,7 +82,7 @@
   if (TZ) el('path', { d: 'M640 570 C676 626 688 760 688 900 L650 900 C656 780 654 650 640 570 Z', fill: C.shirtSh }, body);
   el('path', { d: 'M512 466 C526 494 554 494 568 466 L568 500 C554 514 526 514 512 500 Z', fill: C.beard, opacity: .35 }, body);
   el('path', { d: 'M496 530 C514 562 566 562 584 530 L574 524 C560 550 520 550 506 524 Z', fill: C.shirtHi }, body);
-  const lg = g(body, { transform: 'translate(486 666) scale(.64)' });   // left chest
+  const lg = g(body, { transform: 'translate(508 668) scale(.58)' });   // left chest
   el('path', { d: 'M-74 -26 L-36 -26 L-26 -46 L-14 -6 L-4 -26 L58 -26 M12 -26 L12 52', fill: 'none', stroke: C.logo, 'stroke-width': 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, lg);
   el('circle', { cx: 74, cy: -26, r: 11, fill: C.lime }, lg);
   } else if (!BOT) {
