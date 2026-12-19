@@ -21,7 +21,7 @@
     BOT ? { skin: '#0e0d13', skinSh: '#1c1c22', skinLo: '#2a2a32', line: '#55555f', shirt: '#232327', shirtSh: '#17171a', shirtHi: '#3b3b42', cuff: '#2e2e34',
       tee: '#f3f1ec', teeSh: '#d8d4cb', led: '#8fb2ff', face: '#0a090e', hat: '#18181c', hatHi: '#303038', band: '#2a2a30', rim: '#4a4a55', chain: '#c9ccd3' } : {},
     TZ ? { skin: '#c48a60', skinSh: '#a9714a', skinLo: '#9a643f', ear: '#b97f56', line: '#6a3e25', hair: '#17110e', hairHi: '#3a2a21', fade: '#2a1e18', brow: '#1a1310',
-      beard: '#2e211a', beardHi: '#3a2a20', shirt: '#18181b', shirtSh: '#0b0b0d', shirtHi: '#2a2a30', cuff: '#18181b', tee: '#18181b', teeSh: '#2a2a30',
+      beard: '#36271f', beardHi: '#3a2a20', shirt: '#18181b', shirtSh: '#0b0b0d', shirtHi: '#2a2a30', cuff: '#18181b', tee: '#18181b', teeSh: '#2a2a30',
       logo: '#f4f4f0', lime: '#b8f02a', mark: '#6fa80f', mouth: '#5a1f1c', lip: '#8e5038' } : {},
     A.colors || {});
   const W = 1080, H = 900;
@@ -34,8 +34,9 @@
   const g = (parent, attrs) => el('g', attrs || {}, parent);
   const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
 
-  const HEAD = 'M432 300 C432 214 472 186 540 186 C608 186 648 214 648 300 L648 372 C648 440 600 478 540 478 C480 478 432 440 432 372 Z';
-  const BODY = TZ ? 'M336 900 C336 780 350 664 380 604 C404 566 452 544 498 530 L582 530 C628 544 676 566 700 604 C730 664 744 780 744 900 Z'   // lean build
+  const HEAD = TZ ? 'M432 300 C432 214 472 186 540 186 C608 186 648 214 648 300 L648 394 C648 450 614 484 540 486 C466 484 432 450 432 394 Z'   // broader, squarer jaw
+    : 'M432 300 C432 214 472 186 540 186 C608 186 648 214 648 300 L648 372 C648 440 600 478 540 478 C480 478 432 440 432 372 Z';
+  const BODY = TZ ? 'M386 900 C384 790 392 682 408 622 C424 576 462 552 504 538 L576 538 C618 552 656 576 672 622 C688 682 696 790 694 900 Z'   // lean, straight build
     : 'M296 900 C296 770 314 650 350 590 C378 554 440 534 492 522 L588 522 C640 534 702 554 730 590 C766 650 784 770 784 900 Z';
   const HAIR = TZ ? 'M430 306 C420 258 422 212 444 178 C452 152 474 138 494 142 C504 120 530 112 552 122 C572 110 604 116 618 138 C644 144 664 170 664 206 C668 242 660 278 650 306 L644 268 C640 248 630 238 616 238 C600 254 572 248 556 234 C540 250 508 252 492 240 C476 248 458 256 448 272 Z'
     : 'M430 312 C418 250 424 190 462 160 C466 128 504 108 536 122 C560 98 606 104 622 134 C660 144 676 196 660 250 C656 276 652 296 650 312 L640 268 C634 240 618 226 598 232 C578 240 560 222 540 226 C518 232 500 222 480 232 C458 240 446 252 442 272 Z';
@@ -77,10 +78,11 @@
   el('path', { d: 'M588 522 C600 640 606 780 606 900', fill: 'none', stroke: C.shirtSh, 'stroke-width': 9 }, body);
   }
   if (TZ) {   // black crew-neck tee: neck, ribbed collar, the Pulse T logo on the chest
-  el('path', { d: 'M506 440 L506 524 C520 546 560 546 574 524 L574 440 Z', fill: C.skinSh }, body);
-  el('path', { d: 'M506 466 C522 494 558 494 574 466 L574 500 C558 514 522 514 506 500 Z', fill: C.beard, opacity: .35 }, body);
-  el('path', { d: 'M488 522 C510 558 570 558 592 522 L582 516 C564 544 516 544 498 516 Z', fill: C.shirtHi }, body);
-  const lg = g(body, { transform: 'translate(540 694) scale(.88)' });
+  el('path', { d: 'M512 440 L512 530 C524 550 556 550 568 530 L568 440 Z', fill: C.skinSh }, body);
+  if (TZ) el('path', { d: 'M640 570 C676 626 688 760 688 900 L650 900 C656 780 654 650 640 570 Z', fill: C.shirtSh }, body);
+  el('path', { d: 'M512 466 C526 494 554 494 568 466 L568 500 C554 514 526 514 512 500 Z', fill: C.beard, opacity: .35 }, body);
+  el('path', { d: 'M496 530 C514 562 566 562 584 530 L574 524 C560 550 520 550 506 524 Z', fill: C.shirtHi }, body);
+  const lg = g(body, { transform: 'translate(486 666) scale(.64)' });   // left chest
   el('path', { d: 'M-74 -26 L-36 -26 L-26 -46 L-14 -6 L-4 -26 L58 -26 M12 -26 L12 52', fill: 'none', stroke: C.logo, 'stroke-width': 13, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, lg);
   el('circle', { cx: 74, cy: -26, r: 11, fill: C.lime }, lg);
   } else if (!BOT) {
@@ -111,8 +113,8 @@
   const hsh = g(kh, { 'clip-path': 'url(#avheadclip)' });
   el('path', { d: 'M660 180 L660 490 L560 490 C624 452 634 400 630 330 C628 270 624 220 600 180 Z', fill: C.skinSh, opacity: .55 }, hsh);   // shaded side of the face
   if (TZ) {   // sideburns running into a short full beard; the area round the mouth stays clear so lip-sync reads
-    el('path', { d: 'M420 290 L444 290 C445 350 452 392 480 416 C488 418 494 420 496 426 C500 450 518 466 540 466 C562 466 580 450 584 426 C586 420 592 418 600 416 C628 392 635 350 636 290 L660 290 L660 500 L420 500 Z', fill: C.beard }, hsh);
-    el('path', { d: 'M472 446 C490 470 512 480 540 482 C568 480 590 470 608 446', fill: 'none', stroke: C.beardHi, 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .7 }, hsh);
+    el('path', { d: 'M420 300 L446 300 C446 362 450 394 466 406 C480 412 490 416 496 428 C500 454 518 470 540 470 C562 470 580 454 584 428 C590 416 600 412 614 406 C630 394 634 362 634 300 L660 300 L660 520 L420 520 Z', fill: C.beard }, hsh);
+    el('path', { d: 'M466 452 C486 474 512 484 540 486 C568 484 594 474 614 452', fill: 'none', stroke: C.beardHi, 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .7 }, hsh);
   } else if (!FEM) { el('rect', { x: 428, y: 250, width: 20, height: 76, fill: C.fade, opacity: .75 }, hsh); el('rect', { x: 632, y: 250, width: 20, height: 76, fill: C.fade, opacity: .85 }, hsh); }  // fade at the temples
   const feat = g(kh, {});
   if (!TZ) {el('ellipse', { cx: 470, cy: 388, rx: 20, ry: 11, fill: 'rgba(230,110,90,.20)' }, feat); el('ellipse', { cx: 606, cy: 388, rx: 20, ry: 11, fill: 'rgba(230,110,90,.20)' }, feat); }
@@ -190,10 +192,10 @@
 
   // ---------- arms: shoulder → elbow → wrist, cuff, hand
   const arms = g(fig, {});
-  const SW = TZ ? 62 : 76, HS = TZ ? 1.16 : 1.25;
+  const SW = TZ ? 52 : 76, HS = TZ ? 1.08 : 1.25;
   const mkArm = () => { const a = g(arms, {});
-    const lo = el('path', { d: '', fill: 'none', stroke: BOT ? C.rim : TZ ? C.skinSh : C.shirtSh, 'stroke-width': TZ ? SW - 14 : SW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a);
-    const hi = el('path', { d: '', fill: 'none', stroke: TZ ? C.skin : C.shirt, 'stroke-width': TZ ? SW - 22 : SW - 12, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a);
+    const lo = el('path', { d: '', fill: 'none', stroke: BOT ? C.rim : TZ ? C.skinSh : C.shirtSh, 'stroke-width': TZ ? SW - 10 : SW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a);
+    const hi = el('path', { d: '', fill: 'none', stroke: TZ ? C.skin : C.shirt, 'stroke-width': TZ ? SW - 18 : SW - 12, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, a);
     const slv = TZ ? [el('path', { d: '', fill: 'none', stroke: C.shirtSh, 'stroke-width': SW + 4, 'stroke-linecap': 'round' }, a),
       el('path', { d: '', fill: 'none', stroke: C.shirt, 'stroke-width': SW - 6, 'stroke-linecap': 'round' }, a)] : null;
     const hand = g(a, {});
@@ -208,7 +210,7 @@
     if (TZ) { cuff.style.display = 'none'; cuffL.style.display = 'none'; }
     return { lo, hi, slv, cuff, cuffL, hand, fingers, thumb, thumbFill }; };
   const ARM = [mkArm(), mkArm()];   // 0 = screen left, 1 = screen right
-  const SHO = TZ ? [[396, 604], [684, 604]] : [[364, 598], [716, 598]], L1 = 165, L2 = 155;
+  const SHO = TZ ? [[426, 616], [654, 616]] : [[364, 598], [716, 598]], L1 = 165, L2 = 155;
 
   // ---------- pose library. Per arm: palm centre x/y, r (0 = fingers up), f = [thumb, index, middle, ring, pinky]
   // extension, sp = finger spread, ta = thumb angle, flip, el: -1 = elbow the other way.
