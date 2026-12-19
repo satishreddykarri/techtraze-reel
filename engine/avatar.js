@@ -20,7 +20,7 @@
       shirt: '#b8573f', shirtSh: '#964431', shirtHi: '#c96c55', cuff: '#d4826c', mouth: '#7a2633', lip: '#c4566a', iris: '#3a2416', earring: '#e8b54a' } : {},
     BOT ? { skin: '#0e0d13', skinSh: '#1c1c22', skinLo: '#2a2a32', line: '#55555f', shirt: '#232327', shirtSh: '#17171a', shirtHi: '#3b3b42', cuff: '#2e2e34',
       tee: '#f3f1ec', teeSh: '#d8d4cb', led: '#8fb2ff', face: '#0a090e', hat: '#18181c', hatHi: '#303038', band: '#2a2a30', rim: '#4a4a55', chain: '#c9ccd3' } : {},
-    TZ ? { skin: '#c48a60', skinSh: '#a9714a', skinLo: '#9a643f', ear: '#b97f56', line: '#6a3e25', hair: '#17110e', hairHi: '#3a2a21', fade: '#2a1e18', brow: '#1a1310',
+    TZ ? { skin: '#c48a60', skinSh: '#a9714a', skinLo: '#9a643f', ear: '#b97f56', line: '#6a3e25', hair: '#231812', hairHi: '#5b4232', fade: '#2a1e18', brow: '#1a1310',
       beard: '#36271f', beardHi: '#3a2a20', shirt: '#18181b', shirtSh: '#0b0b0d', shirtHi: '#2a2a30', cuff: '#18181b', tee: '#18181b', teeSh: '#2a2a30',
       logo: '#f4f4f0', lime: '#b8f02a', mark: '#6fa80f', mouth: '#5a1f1c', lip: '#8e5038' } : {},
     A.colors || {});
@@ -34,11 +34,11 @@
   const g = (parent, attrs) => el('g', attrs || {}, parent);
   const set = (e, a) => { for (const k in a) e.setAttribute(k, a[k]); };
 
-  const HEAD = TZ ? 'M432 300 C432 214 472 186 540 186 C608 186 648 214 648 300 L648 394 C648 450 614 484 540 486 C466 484 432 450 432 394 Z'   // broader, squarer jaw
+  const HEAD = TZ ? 'M438 288 C438 206 476 182 540 182 C604 182 642 206 642 288 L642 386 C642 452 606 494 540 496 C474 494 438 452 438 386 Z'   // longer oval face
     : 'M432 300 C432 214 472 186 540 186 C608 186 648 214 648 300 L648 372 C648 440 600 478 540 478 C480 478 432 440 432 372 Z';
   const BODY = TZ ? 'M386 900 C384 790 392 682 408 622 C424 576 462 552 504 538 L576 538 C618 552 656 576 672 622 C688 682 696 790 694 900 Z'   // lean, straight build
     : 'M296 900 C296 770 314 650 350 590 C378 554 440 534 492 522 L588 522 C640 534 702 554 730 590 C766 650 784 770 784 900 Z';
-  const HAIR = TZ ? 'M430 306 C420 258 422 212 444 178 C452 152 474 138 494 142 C504 120 530 112 552 122 C572 110 604 116 618 138 C644 144 664 170 664 206 C668 242 660 278 650 306 L644 268 C640 248 630 238 616 238 C600 254 572 248 556 234 C540 250 508 252 492 240 C476 248 458 256 448 272 Z'
+  const HAIR = TZ ? 'M442 262 C436 236 438 212 448 196 C440 178 452 156 474 152 C480 132 502 120 522 128 C534 108 560 104 574 116 C590 98 616 100 630 116 C652 110 674 126 676 148 C692 162 690 188 672 200 C674 226 662 246 644 262 C636 246 624 238 608 240 C584 232 560 240 542 234 C520 242 496 238 478 246 C464 244 450 250 442 262 Z'
     : 'M430 312 C418 250 424 190 462 160 C466 128 504 108 536 122 C560 98 606 104 622 134 C660 144 676 196 660 250 C656 276 652 296 650 312 L640 268 C634 240 618 226 598 232 C578 240 560 222 540 226 C518 232 500 222 480 232 C458 240 446 252 442 272 Z';
 
   const defs = el('defs', {});
@@ -108,24 +108,26 @@
     el('path', { d: 'M446 360 C436 440 440 520 456 590 M634 360 C644 440 640 520 624 590', fill: 'none', stroke: C.hairHi, 'stroke-width': 7, 'stroke-linecap': 'round' }, body); }
   // ---------- head
   const head = g(fig, {}), kh = BOT ? g(head, { style: 'display:none' }) : head;   // kh: Kai's / Maya's face (hidden for Echo)
-  const earL = el('ellipse', { cx: 430, cy: 338, rx: 17, ry: 27, fill: C.ear }, kh), earR = el('ellipse', { cx: 650, cy: 338, rx: 17, ry: 27, fill: C.ear }, kh);
+  const earL = el('ellipse', { cx: TZ ? 438 : 430, cy: 338, rx: 17, ry: TZ ? 31 : 27, fill: C.ear }, kh), earR = el('ellipse', { cx: TZ ? 642 : 650, cy: 338, rx: 17, ry: TZ ? 31 : 27, fill: C.ear }, kh);
   el('path', { d: HEAD, fill: C.skin }, kh);
   const hsh = g(kh, { 'clip-path': 'url(#avheadclip)' });
   el('path', { d: 'M660 180 L660 490 L560 490 C624 452 634 400 630 330 C628 270 624 220 600 180 Z', fill: C.skinSh, opacity: .55 }, hsh);   // shaded side of the face
-  if (TZ) {   // sideburns running into a short full beard; the area round the mouth stays clear so lip-sync reads
-    el('path', { d: 'M420 300 L446 300 C446 362 450 394 466 406 C480 412 490 416 496 428 C500 454 518 470 540 470 C562 470 580 454 584 428 C590 416 600 412 614 406 C630 394 634 362 634 300 L660 300 L660 520 L420 520 Z', fill: C.beard }, hsh);
-    el('path', { d: 'M466 452 C486 474 512 484 540 486 C568 484 594 474 614 452', fill: 'none', stroke: C.beardHi, 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .7 }, hsh);
+  if (TZ) {   // short faded sides, sideburns running into a short beard: lighter on the cheeks, fuller on the chin
+    el('rect', { x: 436, y: 236, width: 16, height: 96, fill: C.fade, opacity: .8 }, hsh); el('rect', { x: 628, y: 236, width: 16, height: 96, fill: C.fade, opacity: .9 }, hsh);   // the area round the mouth stays clear so lip-sync reads
+    el('path', { d: 'M420 320 L450 320 C450 372 456 400 472 414 C484 420 492 424 496 432 C500 456 518 470 540 470 C562 470 580 456 584 432 C588 424 596 420 608 414 C624 400 630 372 630 320 L660 320 L660 520 L420 520 Z', fill: C.beard, opacity: .82 }, hsh);
+    el('path', { d: 'M500 486 C516 500 528 504 540 504 C552 504 564 500 580 486', fill: 'none', stroke: C.beardHi, 'stroke-width': 5, 'stroke-linecap': 'round', opacity: .7 }, hsh);
   } else if (!FEM) { el('rect', { x: 428, y: 250, width: 20, height: 76, fill: C.fade, opacity: .75 }, hsh); el('rect', { x: 632, y: 250, width: 20, height: 76, fill: C.fade, opacity: .85 }, hsh); }  // fade at the temples
   const feat = g(kh, {});
   if (!TZ) {el('ellipse', { cx: 470, cy: 388, rx: 20, ry: 11, fill: 'rgba(230,110,90,.20)' }, feat); el('ellipse', { cx: 606, cy: 388, rx: 20, ry: 11, fill: 'rgba(230,110,90,.20)' }, feat); }
   el('path', { d: 'M544 340 C544 362 554 376 556 384 C552 394 534 394 526 388 C536 388 544 384 544 378 Z', fill: C.skinSh }, feat);   // nose
   const eyes = [[494, 330], [586, 330]].map(([x, y], k) => { const e = g(feat, {});
     const white = el('ellipse', { cx: x, cy: y, fill: C.eye }, e), inner = g(e, { 'clip-path': `url(#aveye${k})` });
-    const pupil = el('circle', { r: 10.5, fill: C.iris }, inner), glint = el('circle', { r: 3.2, fill: '#fff' }, inner);
+    const pupil = el('circle', { r: TZ ? 8 : 10.5, fill: C.iris }, inner), glint = el('circle', { r: 3.2, fill: '#fff' }, inner);
     const lid = el('rect', { fill: C.skinSh }, inner);
     const line = el('path', { d: '', fill: 'none', stroke: C.brow, 'stroke-width': 5.5, 'stroke-linecap': 'round' }, e);
     return { x, y, e, white, pupil, glint, lid, line, clip: document.getElementById('aveyec' + k) }; });
   const brows = [0, 1].map(() => el('path', { d: '', fill: 'none', stroke: C.brow, 'stroke-width': FEM ? 9 : 13, 'stroke-linecap': 'round' }, feat));
+  if (TZ) el('path', { d: 'M488 446 C490 488 514 508 540 510 C566 508 590 488 592 446 C582 470 562 478 540 478 C518 478 498 470 488 446 Z', fill: C.beard }, kh);
   if (TZ) el('path', { d: 'M500 418 C514 402 532 404 540 410 C548 404 566 402 580 418 C566 414 552 416 540 418 C528 416 514 414 500 418 Z', fill: C.beard }, feat);   // moustache
   const mouth = g(feat, {});
   const mOpen = el('path', { d: '', fill: C.mouth }, mouth);
@@ -144,7 +146,7 @@
   if (!FEM) el('path', { d: HAIR, fill: C.hair }, kh);
   const hh = g(kh, { 'clip-path': 'url(#avhairclip)' });
   if (TZ) {
-    el('path', { d: 'M456 202 C470 182 488 178 500 168 M520 152 C536 142 556 144 568 136 M584 150 C602 144 620 152 630 166 M468 230 C486 214 506 218 520 206 C536 196 556 202 570 192 M600 210 C616 206 634 216 642 236',
+    el('path', { d: 'M466 176 C478 162 494 160 504 150 M532 134 C548 124 566 126 578 120 M604 124 C622 122 640 132 648 148 M470 214 C488 198 508 202 522 190 M544 176 C562 164 586 168 600 158 M622 176 C640 178 656 192 660 210 M496 232 C512 222 530 226 544 218 M570 222 C588 214 606 218 620 214',
       fill: 'none', stroke: C.hairHi, 'stroke-width': 8, 'stroke-linecap': 'round' }, hh); }
   else if (!FEM) el('path', { d: 'M470 176 C482 150 512 140 532 150 M548 140 C572 124 604 134 612 156 M630 170 C648 190 652 220 646 246 M452 214 C462 196 482 190 498 196 M520 190 C540 178 566 180 580 194 M600 200 C614 198 626 208 630 222',
     fill: 'none', stroke: C.hairHi, 'stroke-width': 9, 'stroke-linecap': 'round' }, hh);
@@ -296,7 +298,7 @@
     set(a.thumb, { x: -10, y: -TL, width: 20, height: TL + 12, rx: 10, transform: tt });
     set(a.thumbFill, { x: -7.5, y: -6, width: 15, height: 18, rx: 6, transform: tt }); }
   function drawFace() { const f = S.f;
-    const ht = `rotate(${f.tilt + f.nod * 1.6} 540 500) translate(0 ${f.nod * 5 - f.shrug * 4}) translate(540 500) scale(1.3) translate(-540 -500)`;
+    const ht = `rotate(${f.tilt + f.nod * 1.6} 540 500) translate(0 ${f.nod * 5 - f.shrug * 4}) translate(540 500) scale(${TZ ? 1.18 : 1.3}) translate(-540 -500)`;
     head.setAttribute('transform', ht); shHead.setAttribute('transform', ht);
     feat.setAttribute('transform', `translate(${f.turn * 9} 0)`);
     set(earL, { rx: 17 + f.turn * 4 }); set(earR, { rx: 17 - f.turn * 4 });
@@ -304,7 +306,7 @@
     [0, 1].forEach(k => { const by = 288 - (f.brow + (k ? f.brow2 : 0)) * 14, a = f.browA * 9, s = k ? 1 : -1, cx = k ? 586 : 494;
       brows[k].setAttribute('d', `M${cx + s * 30} ${by + 5 - a} Q${cx + s * 6} ${by - 9} ${cx - s * 26} ${by + a + 1}`); });
     // eyes
-    eyes.forEach((E, k) => { const closed = f.happy > .5 || (k === 1 && f.wink > .5), rx = 17.5 * f.eyes, ry = 15.5 * f.eyes, { x, y } = E;
+    eyes.forEach((E, k) => { const closed = f.happy > .5 || (k === 1 && f.wink > .5), rx = (TZ ? 15 : 17.5) * f.eyes, ry = (TZ ? 10.5 : 15.5) * f.eyes, { x, y } = E;
       const lid = Math.max(f.lid, f.blink, f.eyes > 1.1 ? 0 : .14);
       set(E.white, { rx, ry, opacity: closed ? 0 : 1 }); set(E.clip, { cx: x, cy: y, rx, ry });
       set(E.pupil, { cx: x + f.lookX, cy: y + f.lookY + 1, opacity: closed ? 0 : 1 }); set(E.glint, { cx: x + f.lookX - 3.5, cy: y + f.lookY - 3, opacity: closed ? 0 : 1 });
