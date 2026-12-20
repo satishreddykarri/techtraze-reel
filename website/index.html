@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechTraze</title>
+<meta name="claude:search" content="TechTraze is a 3D website for a tech reels channel on Instagram that explains how apps and backend systems really work. It opens with a particle logo that assembles itself over a moving network of nodes, then shows a rotating carousel of reels, a 3D helix tracking a 60-day system design series, flip cards for upcoming topics and a searchable log of every post. Dark, lime-accented creator portfolio and content tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07090a;--panel:rgb(18 21 24/.72);--solid:#121518;--line:rgb(255 255 255/.09);--ink:#f3f5f2;--mute:#9aa29f;--lime:#c8f031;--lime-ink:#0b0d0f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.01em}
+a{color:inherit}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
+main,nav,footer{position:relative;z-index:1}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(56px,8vw,120px)}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid rgb(255 255 255/.18);background:rgb(255 255 255/.04)}
+.btn.main{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.lede{color:var(--mute);max-width:60ch;margin:14px 0 0;font-size:17px}
+.kick{color:var(--lime);font-weight:600;margin:0 0 12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgb(7 9 10/.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 19px Sora,sans-serif;margin-right:auto}
+.brand svg{width:34px;height:34px;flex:none}
+.links{display:flex;gap:2px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);padding:12px 10px;border-radius:10px;font-weight:500}
+.links a:hover{color:var(--ink)}
+@media(max-width:600px){.links .opt{display:none}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="TechTraze home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#000"/><path d="M8 14h8l2.5-4 3 8 2-4H32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.5 18v13" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="14" r="2.6" fill="#c8f031"/></svg>
+      TechTraze
+    </a>
+    <div class="links">
+      <a href="#reels">Reels</a>
+      <a href="#series">Series</a>
+      <a class="opt" href="#next">Coming up</a>
+      <a class="opt" href="#log">Log</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<style>
+.hero{min-height:calc(100svh - 66px);display:grid;align-items:end;padding-bottom:clamp(40px,7vh,80px)}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+.hero h1{font-size:clamp(44px,7.2vw,96px);letter-spacing:-.02em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:20px;overflow:hidden;align-self:end}
+.stats div{background:rgb(12 14 16/.75);padding:18px;backdrop-filter:blur(10px)}
+.stats b{display:block;font:800 clamp(28px,3.4vw,40px)/1 Sora,sans-serif}
+.stats span{font-size:13px;color:var(--mute)}
+.stats div:first-child b{color:var(--lime)}
+.scrollcue{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:14px;margin-top:22px}
+.scrollcue i{width:22px;height:34px;border:2px solid rgb(255 255 255/.3);border-radius:12px;position:relative}
+.scrollcue i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--lime);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}100%{transform:translateY(12px);opacity:0}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:34vh}}
+</style>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kick">@techtraze on Instagram</p>
+      <h1>Let's trace how tech really works.</h1>
+      <p class="lede">Short reels and carousels that break down backend, system design and everyday tech, traced through the apps you already use.</p>
+      <div class="cta">
+        <a class="btn main" href="https://www.instagram.com/techtraze/">Follow on Instagram</a>
+        <a class="btn" href="#reels">See the reels</a>
+      </div>
+      <div class="scrollcue"><i></i>Scroll to trace the route</div>
+    </div>
+    <div class="stats" aria-label="Channel at a glance">
+      <div><b id="sDay">Day 0</b><span>of the 60-day series</span></div>
+      <div><b id="sPosts">1</b><span>posts so far</span></div>
+      <div><b>4 + 3</b><span>reels and carousels a week</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#reels .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+.ringwrap{position:relative;height:clamp(440px,52vw,560px);perspective:1400px;margin-top:28px;touch-action:pan-y}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.rc{position:absolute;width:clamp(210px,24vw,260px);aspect-ratio:9/14;left:0;top:0;transform-style:preserve-3d;text-decoration:none;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(165deg,#1f2a12,#0b0e0c 62%);display:flex;flex-direction:column;justify-content:space-between;padding:20px;box-shadow:0 30px 60px rgb(0 0 0/.45);backface-visibility:hidden;transition:opacity .6s}
+.rc.soon{background:linear-gradient(165deg,#161a1e,#0b0d0f 62%)}
+.rc .fmt{align-self:flex-start;font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14)}
+.rc.posted .fmt{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+.rc .num{font:800 clamp(54px,6vw,72px)/1 Sora,sans-serif}
+.rc .num small{display:block;font:600 13px Inter,sans-serif;color:var(--lime);margin-bottom:8px}
+.rc h3{font-size:19px;line-height:1.2}
+.rc p{margin:8px 0 0;color:var(--mute);font-size:14px}
+.rc svg{position:absolute;left:0;right:0;top:17%;width:100%;height:20%;opacity:.85;pointer-events:none}
+.ringnav{display:flex;gap:10px}
+.ringnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgb(255 255 255/.18);background:rgb(255 255 255/.04);color:var(--ink);font:600 20px Inter,sans-serif;cursor:pointer}
+.ringnav button:hover{border-color:var(--lime);color:var(--lime)}
+</style>
+<section class="band" id="reels">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kick">The feed</p>
+        <h2>Reels, in orbit</h2>
+        <p class="lede">Swipe or use the arrows to spin. Posted reels open on Instagram; dimmed cards are what's coming next.</p>
+      </div>
+      <div class="ringnav"><button id="prev" type="button" aria-label="Previous card">‹</button><button id="next" type="button" aria-label="Next card">›</button></div>
+    </div>
+    <div class="ringwrap" id="ringwrap"><div class="ring" id="ring"></div></div>
+  </div>
+</section>
+
+<style>
+#series .grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,3vw,40px);align-items:center}
+.stage{position:relative;height:clamp(380px,48vw,560px);border-radius:28px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:100%;cursor:grab}
+.stage .hint{position:absolute;left:20px;bottom:16px;font-size:13px;color:var(--mute);pointer-events:none}
+.big{font:800 clamp(64px,9vw,120px)/.95 Sora,sans-serif;margin-top:18px}
+.big span{font-size:.32em;color:var(--mute);font-weight:600;margin-left:6px}
+.bar{height:10px;border-radius:99px;background:rgb(255 255 255/.08);margin-top:22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);border-radius:99px;min-width:10px}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:8px}
+.dots{display:none;grid-template-columns:repeat(11,minmax(0,1fr));gap:10px 0;padding:20px}
+.nogl .dots{display:grid}.nogl canvas,.nogl .hint{display:none}.nogl.stage{height:auto}
+.dot{display:grid;place-items:center;aspect-ratio:1}.dot i{width:46%;aspect-ratio:1;border-radius:50%;border:2px solid #4a525c}.dot.done i{background:var(--lime);border-color:var(--lime)}
+@media(max-width:860px){#series .grid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="series">
+  <div class="wrap grid">
+    <div>
+      <p class="kick">60-day System Design series</p>
+      <h2>Every day is a stop on the route.</h2>
+      <p class="lede">Each lit node is a day already posted. The pulsing one is next. Drag the helix to turn it.</p>
+      <div class="big" id="dayNow">Day 0<span>/ 60</span></div>
+      <div class="bar"><i id="barFill" style="width:2%"></i></div>
+      <div class="meta"><span id="started">Started 19 Dec 2026</span><span id="nextUp">Next: Day 1</span></div>
+    </div>
+    <div class="stage glass" id="stage">
+      <canvas id="helix" aria-label="3D helix of the 60-day series; lit nodes are posted days"></canvas>
+      <span class="hint">Drag to turn</span>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:32px}
+.flip{perspective:1000px;min-height:280px;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer;font:inherit}
+.flip .in{position:relative;height:100%;min-height:280px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.flip[aria-pressed=true] .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;padding:24px;display:flex;flex-direction:column;border:1px solid var(--line)}
+.flip .f{background:linear-gradient(160deg,#1b2412,#0c0f0d 70%)}
+.flip .b{background:var(--lime);color:var(--lime-ink);transform:rotateY(180deg)}
+.flip .k{font-weight:600;font-size:14px;color:var(--lime)}
+.flip h3{font-size:24px;line-height:1.15;margin-top:auto}
+.flip .tap{margin-top:14px;font-size:13px;color:var(--mute)}
+.flip .b h3{margin:0 0 10px;font-size:20px}
+.flip .b p{margin:0;font-size:15px;line-height:1.5}
+.flip .b ol{margin:12px 0 0;padding-left:20px;font-size:15px}
+</style>
+<section class="band" id="next">
+  <div class="wrap">
+    <p class="kick">Teased in Day 0</p>
+    <h2>Coming up next</h2>
+    <p class="lede">Real system design, traced through apps you use every day. Tap a card to flip it.</p>
+    <div class="flips" id="flips"></div>
+  </div>
+</section>
+
+<style>
+#log .glass{padding:clamp(18px,3vw,32px);margin-top:28px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgb(255 255 255/.16);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
+#q{flex:1 1 220px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid rgb(255 255 255/.16);background:rgb(0 0 0/.3);color:var(--ink);font:16px Inter,sans-serif}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mute);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td a{color:var(--lime);font-weight:600}
+td .s{color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:28px}
+.week div{border-radius:14px;padding:12px 6px;text-align:center;border:1px solid var(--line);background:rgb(0 0 0/.25)}
+.week b{display:block;font:700 15px Sora,sans-serif}
+.week span{font-size:12px;color:var(--mute)}
+.week .r{border-color:rgb(200 240 49/.6)}.week .r span{color:var(--lime)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}}
+</style>
+<section class="band" id="log">
+  <div class="wrap">
+    <p class="kick">Every post, on record</p>
+    <h2>Post log</h2>
+    <div class="glass">
+      <div class="tools">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-f="Reel" aria-pressed="false">Reels</button>
+        <button class="chip" type="button" data-f="Carousel" aria-pressed="false">Carousels</button>
+        <input id="q" type="search" placeholder="Search topics" aria-label="Search posts">
+      </div>
+      <div class="scroll">
+        <table class="stack" id="logTable">
+          <thead><tr><th>Date</th><th>Day</th><th>Post</th><th>Format</th><th>Watch</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="week" id="week" aria-label="Weekly posting rhythm"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);background:rgb(7 9 10/.7);backdrop-filter:blur(10px)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding-block:36px}
+footer p{margin:0;color:var(--mute)}
+footer strong{color:var(--ink);font-family:Sora,sans-serif}
+</style>
+<footer>
+  <div class="wrap">
+    <p><strong>TechTraze</strong> · Let's trace how tech really works.</p>
+    <a class="btn main" href="https://www.instagram.com/techtraze/">Follow @techtraze</a>
+  </div>
+</footer>
+
+<script>
+{
+  // ---- Content: every post on @techtraze (add new ones here; the page sorts by date) ----
+  const posts = [
+    {date:"2026-12-19", day:0, title:"Day 0 of TechTraze", format:"Reel",
+     summary:"Kick-off for the 60-day System Design series, explained with real examples from apps you already use.",
+     url:"https://www.instagram.com/techtraze/reel/DhIksP3ziq3/"}
+  ];
+  const upcoming = [
+    {k:"Payments", t:"Why a UPI payment doesn't go through twice", b:"Your phone retries when the network drops. The bank must not charge you twice.",
+     steps:["Each payment gets a unique idempotency key","Retries reuse the same key","The server returns the first result instead of paying again"]},
+    {k:"Real-time", t:"How Swiggy tracks your order live", b:"The rider's phone keeps sending its location, and your app updates without a refresh.",
+     steps:["Rider app sends GPS pings every few seconds","A pub/sub channel fans them out per order","Your app holds an open connection and redraws the map"]},
+    {k:"Messaging", t:"How WhatsApp delivers when you're offline", b:"Messages wait on the server until your phone comes back.",
+     steps:["Sender's message is stored in a queue","Your phone reconnects and pulls pending messages","Delivery and read receipts flow back as the ticks"]}
+  ];
+  const TOTAL = 60;
+  const rhythm = [["Mon","Reel"],["Tue","Carousel"],["Wed","Carousel"],["Thu","Carousel"],["Fri","Reel"],["Sat","Reel"],["Sun","Reel"]];
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeUrl = u => /^https:\/\//.test(u) ? u : "#";
+  const fmtDate = d => { const [y,m,dd] = d.split("-").map(Number); return new Date(y, m-1, dd).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}); };
+  const sorted = [...posts].sort((a,b) => b.date.localeCompare(a.date) || (b.day ?? -1) - (a.day ?? -1));
+  const days = new Set(posts.filter(p => p.day != null).map(p => p.day));
+  const maxDay = days.size ? Math.max(...days) : -1;
+  window.__tt = {maxDay, total: TOTAL};
+
+  // Hero + series numbers
+  document.getElementById("sDay").textContent = "Day " + Math.max(maxDay, 0);
+  document.getElementById("sPosts").textContent = posts.length;
+  document.getElementById("dayNow").innerHTML = `Day ${Math.max(maxDay,0)}<span>/ ${TOTAL}</span>`;
+  document.getElementById("barFill").style.width = Math.max(2, (maxDay + 1) / (TOTAL + 1) * 100) + "%";
+  document.getElementById("nextUp").textContent = maxDay < TOTAL ? `Next: Day ${maxDay + 1}` : "Series complete";
+  if (sorted.length) document.getElementById("started").textContent = "Started " + fmtDate(sorted[sorted.length - 1].date);
+  document.getElementById("dots").innerHTML = Array.from({length: TOTAL + 1}, (_, i) => `<div class="dot ${days.has(i) ? "done" : ""}"><i></i></div>`).join("");
+
+  // 3D reel carousel: posted reels, then what's coming up
+  const wave = `<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40h60l10-20 14 34 12-26 8 12h96" fill="none" stroke="#c8f031" stroke-width="2.5" stroke-linejoin="round"/><circle cx="192" cy="40" r="4" fill="#c8f031"/></svg>`;
+  const items = [
+    ...sorted.map(p => `<a class="rc posted" href="${esc(safeUrl(p.url))}"><span class="fmt">${esc(p.format)} · ${esc(fmtDate(p.date))}</span>${wave}
+      <div><div class="num"><small>${p.day != null ? "System Design" : "TechTraze"}</small>${p.day != null ? "Day " + esc(p.day) : esc(p.format)}</div>
+      <h3>${esc(p.title)}</h3><p>Watch on Instagram</p></div></a>`),
+    ...upcoming.map(u => `<div class="rc soon"><span class="fmt">Coming up</span>${wave}
+      <div><div class="num" style="font-size:40px"><small>${esc(u.k)}</small>Soon</div><h3>${esc(u.t)}</h3></div></div>`)
+  ];
+  while (items.length < 6) items.push(`<div class="rc soon"><span class="fmt">Coming up</span>${wave}<div><div class="num" style="font-size:40px"><small>System Design</small>Soon</div><h3>More from the 60-day series</h3></div></div>`);
+  const ring = document.getElementById("ring"), wrapEl = document.getElementById("ringwrap");
+  ring.innerHTML = items.join("");
+  const cards = [...ring.children], step = 360 / cards.length;
+  let idx = 0;
+  const layout = () => {
+    const w = cards[0].offsetWidth, h = cards[0].offsetHeight;
+    const radius = Math.round(w / 2 / Math.tan(Math.PI / cards.length) * 1.12);
+    cards.forEach((c, i) => {
+      c.style.marginLeft = -w / 2 + "px"; c.style.marginTop = -h / 2 + "px";
+      c.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`;
+    });
+    ring.style.transform = `translateZ(${-radius}px) rotateX(-6deg) rotateY(${-idx * step}deg)`;
+    cards.forEach((c, i) => { const d = Math.abs(((i - idx) % cards.length + cards.length) % cards.length); c.style.opacity = d === 0 ? 1 : (d === 1 || d === cards.length - 1) ? .7 : .35; });
+  };
+  const go = d => { idx += d; layout(); };
+  document.getElementById("prev").addEventListener("click", () => go(-1));
+  document.getElementById("next").addEventListener("click", () => go(1));
+  wrapEl.tabIndex = 0;
+  wrapEl.addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); });
+  let sx = null;
+  wrapEl.addEventListener("pointerdown", e => { sx = e.clientX; });
+  wrapEl.addEventListener("pointerup", e => { if (sx != null && Math.abs(e.clientX - sx) > 40) go(e.clientX < sx ? 1 : -1); sx = null; });
+  const ringSizer = new ResizeObserver(layout); ringSizer.observe(wrapEl);
+
+  // Flip cards
+  const flips = document.getElementById("flips");
+  flips.innerHTML = upcoming.map(u => `<button class="flip" type="button" aria-pressed="false"><div class="in">
+    <div class="f"><span class="k">${esc(u.k)}</span><h3>${esc(u.t)}</h3><span class="tap">Tap to see how it works</span></div>
+    <div class="b"><h3>${esc(u.t)}</h3><p>${esc(u.b)}</p><ol>${u.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
+  </div></button>`).join("");
+  flips.querySelectorAll(".flip").forEach(f => f.addEventListener("click", () => f.setAttribute("aria-pressed", f.getAttribute("aria-pressed") === "true" ? "false" : "true")));
+
+  // Post log
+  let filter = "all";
+  const q = document.getElementById("q"), rows = document.getElementById("rows");
+  const draw = () => {
+    const term = q.value.trim().toLowerCase();
+    const list = sorted.filter(p => (filter === "all" || p.format === filter) && (p.title + " " + p.summary).toLowerCase().includes(term));
+    rows.innerHTML = list.length ? list.map(p => `<tr><td>${esc(fmtDate(p.date))}</td><td>${p.day != null ? esc(p.day) : "–"}</td>
+      <td><strong>${esc(p.title)}</strong><br><span class="s">${esc(p.summary)}</span></td><td>${esc(p.format)}</td>
+      <td><a href="${esc(safeUrl(p.url))}">Open</a></td></tr>`).join("")
+      : `<tr><td colspan="5" class="s">No posts match that yet.</td></tr>`;
+    rows.querySelectorAll("tr").forEach(tr => [...tr.cells].forEach((c, i) => c.dataset.l = ["Date","Day","Post","Format","Watch"][i] || ""));
+  };
+  document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    filter = b.dataset.f;
+    document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    draw();
+  }));
+  q.addEventListener("input", draw);
+  draw();
+  addEventListener("claude:export", e => e.detail.setRows("#logTable", sorted.map(p => ({Date: p.date, Day: p.day ?? "", Post: p.title, Summary: p.summary, Format: p.format, Link: p.url}))));
+  document.getElementById("week").innerHTML = rhythm.map(([d, f]) => `<div class="${f === "Reel" ? "r" : ""}"><b>${d}</b><span>${f}</span></div>`).join("");
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const LIME = 0xc8f031;
+  const st = window.__tt || {maxDay: 0, total: 60};
+
+  // ---------- Background: particle logo + drifting node network ----------
+  const bg = document.getElementById("bg");
+  let R;
+  try { R = window.THREE && new THREE.WebGLRenderer({canvas: bg, antialias: true, alpha: true}); } catch (e) { R = null; }
+  if (R) {
+    R.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x07090a, 0.045);
+    const cam = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
+    cam.position.set(0, 0, 14);
+
+    // Pulse T logo outline as points: pulse line, stem, dot
+    const segs = [[-5,2.2,-2.2,2.2],[-2.2,2.2,-1.2,3.8],[-1.2,3.8,0.2,0.6],[0.2,0.6,1.2,2.2],[1.2,2.2,4.4,2.2],[-0.2,1.2,-0.2,-4.4]];
+    const target = [];
+    segs.forEach(([x1,y1,x2,y2]) => { const n = Math.ceil(Math.hypot(x2-x1, y2-y1) * 26); for (let i = 0; i <= n; i++) { const t = i / n; target.push([x1+(x2-x1)*t + (Math.random()-.5)*.12, y1+(y2-y1)*t + (Math.random()-.5)*.12, (Math.random()-.5)*.4]); } });
+    for (let i = 0; i < 90; i++) { const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * .62; target.push([4.4 + Math.cos(a)*r, 2.2 + Math.sin(a)*r, (Math.random()-.5)*.3]); }
+    const N = target.length, pos = new Float32Array(N * 3), start = new Float32Array(N * 3), col = new Float32Array(N * 3);
+    const lime = new THREE.Color(LIME), white = new THREE.Color(0xf3f5f2);
+    target.forEach((p, i) => {
+      start[i*3] = (Math.random()-.5) * 40; start[i*3+1] = (Math.random()-.5) * 26; start[i*3+2] = (Math.random()-.5) * 30 - 6;
+      const c = i >= N - 90 ? lime : white; col.set([c.r, c.g, c.b], i * 3);
+    });
+    pos.set(start);
+    const lg = new THREE.BufferGeometry();
+    lg.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    lg.setAttribute("color", new THREE.BufferAttribute(col, 3));
+    const logo = new THREE.Points(lg, new THREE.PointsMaterial({size: .085, vertexColors: true, transparent: true, opacity: .95, blending: THREE.AdditiveBlending, depthWrite: false}));
+    const logoG = new THREE.Group(); logoG.add(logo); scene.add(logoG);
+
+    // Network of nodes with edges and travelling packets
+    const M = 70, nodes = [];
+    for (let i = 0; i < M; i++) nodes.push(new THREE.Vector3((Math.random()-.5)*36, (Math.random()-.5)*60 - 22, (Math.random()-.5)*16 - 8));
+    const ng = new THREE.BufferGeometry().setFromPoints(nodes);
+    const net = new THREE.Group(); scene.add(net);
+    net.add(new THREE.Points(ng, new THREE.PointsMaterial({color: 0x8f9a86, size: .14})));
+    const edges = [];
+    nodes.forEach((a, i) => nodes.forEach((b, j) => { if (j > i && a.distanceTo(b) < 7.2 && edges.length < 140) edges.push([a, b]); }));
+    const eg = new THREE.BufferGeometry().setFromPoints(edges.flat());
+    net.add(new THREE.LineSegments(eg, new THREE.LineBasicMaterial({color: 0x3c4a2c, transparent: true, opacity: .55})));
+    const pk = Array.from({length: 26}, (_, k) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), new THREE.MeshBasicMaterial({color: k % 3 ? LIME : 0xffffff})); net.add(m); return {m, e: edges[(k * 7) % edges.length], o: Math.random()}; });
+
+    let px = 0, py = 0;
+    addEventListener("pointermove", e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; });
+    const size = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); const sm = innerWidth < 860; logoG.scale.setScalar(sm ? .42 : 1); logoG.position.set(sm ? 0 : 4.6, sm ? 3.6 : 1.2, 0); };
+    addEventListener("resize", size); size();
+
+    const clock = new THREE.Clock();
+    const ease = t => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 3);
+    const frame = () => {
+      const t = reduce ? 10 : clock.getElapsedTime();
+      for (let i = 0; i < N; i++) {
+        const k = ease((t - 0.25 - (i % 60) * 0.008) / 2.2), p = target[i];
+        const wob = k >= 1 ? Math.sin(t * 1.6 + i) * .03 : 0;
+        pos[i*3] = start[i*3] + (p[0] - start[i*3]) * k + wob;
+        pos[i*3+1] = start[i*3+1] + (p[1] - start[i*3+1]) * k + wob;
+        pos[i*3+2] = start[i*3+2] + (p[2] - start[i*3+2]) * k;
+      }
+      lg.attributes.position.needsUpdate = true;
+      const sy = scrollY / Math.max(innerHeight, 1);
+      logoG.rotation.y = Math.sin(t * .35) * .25 + px * .5;
+      logoG.rotation.x = py * .25;
+      logo.material.opacity = Math.max(0, .95 - sy * 1.1);
+      cam.position.y = -sy * 9;
+      cam.position.x += (px * 1.5 - cam.position.x) * .04;
+      cam.lookAt(cam.position.x * .3, cam.position.y, 0);
+      net.rotation.y = t * .02;
+      pk.forEach(p => { const f = (t * .25 + p.o) % 1; p.m.position.lerpVectors(p.e[0], p.e[1], f); });
+      R.render(scene, cam);
+    };
+    if (reduce) { frame(); addEventListener("scroll", frame, {passive: true}); }
+    else R.setAnimationLoop(frame);
+  }
+
+  // ---------- Series helix ----------
+  const stage = document.getElementById("stage"), cv = document.getElementById("helix");
+  let H;
+  try { H = window.THREE && new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); } catch (e) { H = null; }
+  if (!H) { stage.classList.add("nogl"); }
+  else {
+    H.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0x0e1113, 10, 24);
+    const cam = new THREE.PerspectiveCamera(40, 1, .1, 100); cam.position.set(0, .6, 13);
+    const world = new THREE.Group(); world.position.y = .3; scene.add(world);
+    const N = st.total + 1, pts = [];
+    for (let i = 0; i < N; i++) { const t = i * .36; pts.push(new THREE.Vector3(Math.cos(t) * 3.2, (i - N / 2) * .12, Math.sin(t) * 3.2)); }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    world.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 600, .028, 6, false), new THREE.MeshBasicMaterial({color: 0x56606b})));
+    if (st.maxDay >= 0) world.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.slice(0, Math.max(st.maxDay + 2, 2))), 120, .06, 8, false), new THREE.MeshBasicMaterial({color: LIME})));
+    const ball = new THREE.SphereGeometry(1, 20, 14);
+    const mats = {done: new THREE.MeshBasicMaterial({color: LIME}), todo: new THREE.MeshBasicMaterial({color: 0x46505a}), mile: new THREE.MeshBasicMaterial({color: 0x8a949e})};
+    let nextHalo = null;
+    pts.forEach((p, i) => {
+      const done = i <= st.maxDay, mile = i % 10 === 0;
+      const m = new THREE.Mesh(ball, done ? mats.done : mile ? mats.mile : mats.todo);
+      m.position.copy(p); m.scale.setScalar(done ? .17 : mile ? .13 : .08); world.add(m);
+      if (done || i === st.maxDay + 1) {
+        const h = new THREE.Mesh(ball, new THREE.MeshBasicMaterial({color: LIME, transparent: true, opacity: .2, depthWrite: false}));
+        h.position.copy(p); h.scale.setScalar(.45); world.add(h); if (i === st.maxDay + 1) nextHalo = h;
+      }
+    });
+    const packets = Array.from({length: 8}, (_, k) => { const m = new THREE.Mesh(ball, new THREE.MeshBasicMaterial({color: k % 2 ? 0xffffff : LIME})); m.scale.setScalar(.075); world.add(m); return {m, o: k / 8}; });
+    let rotY = -.6, vel = 0, drag = false, lx = 0, px = 0, py = 0;
+    cv.addEventListener("pointerdown", e => { drag = true; lx = e.clientX; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
+    cv.addEventListener("pointerup", () => { drag = false; cv.style.cursor = "grab"; });
+    cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); px = (e.clientX - r.left) / r.width - .5; py = (e.clientY - r.top) / r.height - .5; if (drag) { vel = (e.clientX - lx) * .004; rotY += vel; lx = e.clientX; } });
+    const size = () => { const w = stage.clientWidth, h = stage.clientHeight; H.setSize(w, h, false); cam.aspect = w / h; cam.position.z = w < 520 ? 15.5 : 13; cam.updateProjectionMatrix(); };
+    const helixSizer = new ResizeObserver(size); helixSizer.observe(stage); size();
+    let vis = true; const io = new IntersectionObserver(es => { vis = es[0].isIntersecting; }); io.observe(stage);
+    const clock = new THREE.Clock();
+    const frame = () => {
+      const t = clock.getElapsedTime();
+      if (!drag) { vel *= .94; rotY += vel + .003; }
+      world.rotation.y = rotY; world.rotation.x = .2 + py * .25;
+      cam.position.x += (px * 1.6 - cam.position.x) * .05; cam.lookAt(0, 0, 0);
+      packets.forEach(p => p.m.position.copy(curve.getPointAt((t * .035 + p.o) % 1)));
+      if (nextHalo) { const s = .38 + (Math.sin(t * 3) + 1) * .12; nextHalo.scale.setScalar(s); nextHalo.material.opacity = .34 - (s - .38); }
+      H.render(scene, cam);
+    };
+    if (reduce) frame(); else H.setAnimationLoop(() => { if (vis) frame(); });
+  }
+}
+</script>
+</body>
+</html>
